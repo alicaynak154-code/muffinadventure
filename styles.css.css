@@ -1,0 +1,360 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Screen Management */
+.screen {
+    display: none;
+    width: 100%;
+    max-width: 900px;
+    animation: fadeIn 0.5s ease-in;
+}
+
+.screen.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 80vh;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Homescreen */
+#homescreen {
+    text-align: center;
+}
+
+.content-container {
+    background: white;
+    padding: 60px 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+}
+
+.game-title {
+    font-size: 3.5em;
+    color: #ff6b6b;
+    margin-bottom: 20px;
+    text-shadow: 3px 3px 6px rgba(0, 0, 0, 0.1);
+    animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+.tagline {
+    font-size: 1.3em;
+    color: #666;
+    margin-bottom: 40px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    padding: 18px 60px;
+    font-size: 1.4em;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+    font-weight: bold;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(102, 126, 234, 0.6);
+}
+
+.btn-primary:active {
+    transform: translateY(-1px);
+}
+
+.footer {
+    color: #fff;
+    font-size: 1em;
+    text-align: left;
+    width: 100%;
+    max-width: 900px;
+    padding: 10px 20px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+/* Story Screen */
+.story-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    width: 100%;
+}
+
+.character-icon {
+    background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+    padding: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.muffin-character {
+    font-size: 5em;
+    animation: wiggle 1s ease-in-out infinite;
+}
+
+@keyframes wiggle {
+    0%, 100% {
+        transform: rotate(-5deg);
+    }
+    50% {
+        transform: rotate(5deg);
+    }
+}
+
+.story-content {
+    padding: 40px;
+}
+
+.story-text {
+    font-size: 1.2em;
+    line-height: 1.8;
+    color: #333;
+    margin-bottom: 30px;
+    min-height: 200px;
+}
+
+.choices-container {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.choice-btn {
+    background: white;
+    border: 3px solid #667eea;
+    color: #667eea;
+    padding: 18px 30px;
+    font-size: 1.1em;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: left;
+    font-weight: 600;
+}
+
+.choice-btn:hover {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    transform: translateX(10px);
+    box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+}
+
+.choice-btn:active {
+    transform: translateX(8px);
+}
+
+/* Poetry Screen */
+.poetry-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 40px;
+    width: 100%;
+    max-width: 700px;
+}
+
+.poetry-container h2 {
+    color: #e91e63;
+    font-size: 2em;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.poetry-prompt {
+    font-size: 1.2em;
+    color: #666;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.poem-lines {
+    margin-bottom: 30px;
+}
+
+.verse {
+    background: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    border-left: 4px solid #e91e63;
+}
+
+.verse-label {
+    font-weight: bold;
+    color: #e91e63;
+    margin-bottom: 10px;
+    font-size: 1.1em;
+}
+
+.poem-option {
+    display: flex;
+    align-items: center;
+    margin: 10px 0;
+    padding: 12px;
+    border-radius: 8px;
+    transition: background 0.2s ease;
+}
+
+.poem-option:hover {
+    background: #fff;
+}
+
+.poem-option input[type="radio"] {
+    margin-right: 10px;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+}
+
+.poem-option label {
+    cursor: pointer;
+    font-size: 1.05em;
+    color: #333;
+    flex: 1;
+}
+
+#submitPoem {
+    width: 100%;
+    margin-top: 10px;
+}
+
+/* Ending Screen */
+.ending-container {
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    padding: 60px 40px;
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+}
+
+.ending-title {
+    font-size: 1.5em;
+    color: #999;
+    margin-bottom: 10px;
+}
+
+.ending-name {
+    font-size: 3em;
+    color: #667eea;
+    margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.ending-description {
+    font-size: 1.3em;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 40px;
+}
+
+#replayButton {
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-title {
+        font-size: 2.5em;
+    }
+
+    .content-container {
+        padding: 40px 30px;
+    }
+
+    .story-content {
+        padding: 30px 20px;
+    }
+
+    .story-text {
+        font-size: 1.1em;
+    }
+
+    .choice-btn {
+        font-size: 1em;
+        padding: 15px 20px;
+    }
+
+    .muffin-character {
+        font-size: 4em;
+    }
+
+    .ending-name {
+        font-size: 2.2em;
+    }
+
+    .ending-description {
+        font-size: 1.1em;
+    }
+
+    .poetry-container {
+        padding: 30px 20px;
+    }
+
+    .poetry-container h2 {
+        font-size: 1.6em;
+    }
+}
+
+@media (max-width: 480px) {
+    .game-title {
+        font-size: 2em;
+    }
+
+    .btn-primary {
+        padding: 15px 40px;
+        font-size: 1.2em;
+    }
+
+    .story-text {
+        font-size: 1em;
+    }
+
+    .choice-btn:hover {
+        transform: translateX(5px);
+    }
+
+    .ending-name {
+        font-size: 1.8em;
+    }
+}

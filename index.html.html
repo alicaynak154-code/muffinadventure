@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muffin Adventure - Pixel RPG</title>
+
+    <!-- Fonts (optional but fine to keep) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- YOUR CSS FILE -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Homescreen -->
+    <div id="homescreen" class="screen active">
+        <div class="game-window">
+            <div class="title-screen">
+                <canvas id="titleMuffin" width="160" height="160"></canvas>
+                <h1 class="pixel-title">MUFFIN<br>ADVENTURE</h1>
+                <p class="pixel-subtitle">A PIXEL RPG STORY</p>
+                <button id="playButton" class="pixel-btn">START GAME</button>
+                <div class="pixel-footer">CREATED BY ALI CAYNAK</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Story Screen -->
+    <div id="storyScreen" class="screen">
+        <div class="game-window">
+            <div class="game-border"></div>
+            <div class="game-content">
+                <div class="character-display">
+                    <canvas id="muffinSprite" width="160" height="160"></canvas>
+                    <div class="character-name">MUFFIN</div>
+                </div>
+
+                <div class="story-box">
+                    <div class="text-content" id="storyText"></div>
+                </div>
+
+                <div class="choices-box" id="choicesContainer"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Poetry Screen -->
+    <div id="poetryScreen" class="screen">
+        <div class="game-window">
+            <div class="poetry-box">
+                <canvas id="loveMuffin" width="160" height="160"></canvas>
+                <h2 class="pixel-header">WRITE A POEM</h2>
+                <p class="poetry-prompt" id="poetryPrompt"></p>
+                <div id="poemLines" class="poem-lines"></div>
+                <button id="submitPoem" class="pixel-btn">SUBMIT</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ending Screen -->
+    <div id="endingScreen" class="screen">
+        <div class="game-window">
+            <div class="ending-box">
+                <div class="ending-header">ENDING REACHED</div>
+                <h1 id="endingName" class="ending-name"></h1>
+                <p id="endingDescription" class="ending-description"></p>
+                <button id="replayButton" class="pixel-btn">PLAY AGAIN</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- YOUR JS FILE -->
+    <script src="game.js"></script>
+</body>
+</html>
